@@ -9,8 +9,13 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// error handling added
 app.get("/api/habits", async (req, res) => {
-  res.json(await Habit.find());
+  try {
+    res.json(await Habit.find());
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
 });
 
 app.post("/api/habits", async (req, res) => {
