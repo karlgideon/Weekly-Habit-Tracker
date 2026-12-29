@@ -41,4 +41,9 @@ The server runs at http://localhost:5000.
 ## Team Roles
 
 Karl Ladao - Back-end developer
+Emmanuel Apolonio - Front end coder
+Kristian Flora - Front end coder
+Maher Nabil Al-Hamid - Front end designer
+Marc Kayll Gomez Dela Paz - Front end coder
+Kian Van Paulo Garcia Saballa - Front end designer
 
