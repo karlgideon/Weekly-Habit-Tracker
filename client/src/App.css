@@ -470,3 +470,176 @@
         gap: 1px;
     }
 }
+
+/* =====================================
+   SETTINGS MODAL
+===================================== */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 1000;
+    backdrop-filter: blur(3px);
+}
+
+.modal {
+    width: 100%;
+    max-width: 460px;
+    background: #ffffff;
+    color: #080808;
+    padding: 32px;
+    border-radius: 20px;
+    box-sizing: border-box;
+    font-family: Georgia, "Times New Roman", serif;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+    animation: modalAppear 0.25s ease;
+}
+
+@keyframes modalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MODAL HEADING */
+
+.modal h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: 400;
+    margin: 0 0 28px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #080808;
+}
+
+/* SETTINGS ROWS */
+
+.modal .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #dedede;
+}
+
+.modal .row label {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    color: #080808;
+}
+
+/* DROPDOWN */
+
+.modal select {
+    min-width: 125px;
+    padding: 9px 12px;
+    border: 1px solid #080808;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #080808;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+.modal select:focus {
+    border-color: #4b8eaa;
+}
+
+/* DARK MODE CHECKBOX */
+
+.modal input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: #4b8eaa;
+    cursor: pointer;
+}
+
+/* RESET BUTTON */
+
+.modal .red {
+    padding: 9px 17px;
+    background: #ffffff;
+    color: #c62828;
+    border: 1px solid #c62828;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.modal .red:hover {
+    background: #c62828;
+    color: #ffffff;
+}
+
+/* BOTTOM BUTTONS */
+
+.modal-btns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.modal-btns button {
+    padding: 11px 23px;
+    border-radius: 8px;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#setCancel {
+    background: #ffffff;
+    color: #080808;
+    border: 1px solid #080808;
+}
+
+#setCancel:hover {
+    background: #eeeeee;
+}
+
+#setSave {
+    background: #4b8eaa;
+    color: #ffffff;
+    border: 1px solid #4b8eaa;
+}
+
+#setSave:hover {
+    background: #39758f;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 500px) {
+    .modal {
+        padding: 23px 19px;
+        border-radius: 16px;
+    }
+
+    .modal h2 {
+        font-size: 26px;
+    }
+
+    .modal .row label {
+        font-size: 13px;
+    }
+
+    .modal select {
+        min-width: 110px;
+    }
+}
