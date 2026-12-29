@@ -1,7 +1,6 @@
-
 import { useState, useEffect } from "react";
 
-export default function Topbar() {
+export default function Topbar({ onOpenSettings }) {
   const [currentTime, setCurrentTime] = useState(new Date());
 
   useEffect(() => {
@@ -15,6 +14,7 @@ export default function Topbar() {
   return (
     <header className="topbar">
       <div className="clock">
+
         <div>
           {currentTime.toDateString()}
         </div>
@@ -30,7 +30,8 @@ export default function Topbar() {
       <span className="title">Weekly Habit Tracker</span>
 
       <div className="top-right">
-        <button id="settingsBtn" title="Settings">⚙</button>
+        <button id="settingsBtn" title="Settings" onClick={onOpenSettings}>⚙</button>
+
         <button id="accountBtn" className="acc" title="Account">
           <span className="avatar" id="avatar">U</span>
           <small>Account</small>

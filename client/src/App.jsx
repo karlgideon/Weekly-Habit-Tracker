@@ -5,6 +5,7 @@ import Topbar from "./components/Topbar";
 import Sidebar from "./components/Sidebar";
 import TaskList from "./components/TaskList";
 import CalendarView from "./components/CalendarView";
+import SettingsModal from "./components/SettingsModal";
 
 const API = "http://localhost:5000/api/habits";
 
@@ -18,6 +19,11 @@ const week = [...Array(7)].map((_, i) => {
 export default function App() {
   const [habits, setHabits] = useState([]);
   const [view, setView] = useState("tasks");
+  const [showSettings, setShowSettings] = useState(false);
+  const [settings, setSettings] = useState(() => {
+    const saved = localStorage.getItem("settings");
+    return saved ? JSON.parse(saved) : { weekStart: 0, clock: 12, dark: false };
+  });
 
   // Load habits from database
   const load = () =>
@@ -28,6 +34,12 @@ export default function App() {
   useEffect(() => {
     load();
   }, []);
+
+  // Remember settings and apply dark mode
+  useEffect(() => {
+    localStorage.setItem("settings", JSON.stringify(settings));
+    document.body.classList.toggle("dark", settings.dark);
+  }, [settings]);
 
   // Send requests to backend
   async function send(url, method, body) {
@@ -53,21 +65,15 @@ export default function App() {
 
   return (
     <main className="app">
-      <Topbar />
+      <Topbar onOpenSettings={() => setShowSettings(true)} />
 
       <div className="main">
         <Sidebar setView={setView} />
 
         <section className="content">
-
-          {/* TASKS VIEW */}
           {view === "tasks" && (
             <TaskList>
-              <HabitForm
-                onAdd={(name) =>
-                  send(API, "POST", { name })
-                }
-              />
+              <HabitForm onAdd={(name) => send(API, "POST", { name })} />
 
               <ul>
                 {habits.map((h) => (
@@ -76,36 +82,34 @@ export default function App() {
                     habit={h}
                     week={week}
                     onToggle={toggle}
-                    onDelete={(id) =>
-                      send(`${API}/${id}`, "DELETE")
-                    }
+                    onDelete={(id) => send(`${API}/${id}`, "DELETE")}
                   />
                 ))}
               </ul>
             </TaskList>
           )}
 
-          {/* DASHBOARD VIEW */}
-          {view === "dash" && (
-            <h2>Dashboard coming soon</h2>
-          )}
+          {view === "dash" && <h2>Dashboard coming soon</h2>}
 
-          {/* CALENDAR VIEW */}
           {view === "calendar" && (
-            <CalendarView
-              isVisible={true}
-              habits={habits}
-              onToggle={toggle}
-            />
+            <CalendarView isVisible={true} habits={habits} onToggle={toggle} />
           )}
 
-          {/* HISTORY VIEW */}
-          {view === "history" && (
-            <h2>Task history coming soon</h2>
-          )}
-
+          {view === "history" && <h2>Task history coming soon</h2>}
         </section>
       </div>
+
+      {showSettings && (
+        <SettingsModal
+          settings={settings}
+          onSave={(s) => {
+            setSettings(s);
+            setShowSettings(false);
+          }}
+          onCancel={() => setShowSettings(false)}
+          onReset={() => alert("Reset isn't connected yet")}
+        />
+      )}
     </main>
   );
 }
