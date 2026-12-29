@@ -1,10 +1,31 @@
+
+import { useState, useEffect } from "react";
+
 export default function Topbar() {
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
-<header className="topbar">
+    <header className="topbar">
       <div className="clock">
-  <div>{new Date().toDateString()}</div>
-  <div>{new Date().toLocaleTimeString()}</div>
-</div>
+        <div>
+          {currentTime.toDateString()}
+        </div>
+        <div>
+          {currentTime.toLocaleTimeString("en-US", {
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
+          })}
+        </div>
+      </div>
 
       <span className="title">Weekly Habit Tracker</span>
 
@@ -16,6 +37,5 @@ export default function Topbar() {
         </button>
       </div>
     </header>
-
   );
 }
