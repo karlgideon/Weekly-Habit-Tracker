@@ -3,6 +3,7 @@ import HabitForm from "./components/HabitForm";
 import HabitRow from "./components/HabitRow";
 import Topbar from "./components/Topbar";
 import Sidebar from "./components/Sidebar";
+import TaskList from "./components/TaskList";
 
 const API = "http://localhost:5000/api/habits";
 
@@ -15,6 +16,7 @@ const week = [...Array(7)].map((_, i) => {
 
 export default function App() {
   const [habits, setHabits] = useState([]);
+  const [view, setView] = useState("tasks");
 
   const load = () => fetch(API).then(r => r.json()).then(setHabits);
   useEffect(() => { load(); }, []);
@@ -34,20 +36,24 @@ export default function App() {
       : [...habit.completed, date];
     send(`${API}/${habit._id}`, "PUT", { completed });
   }
-
-  return (
+    return (
     <main className="app">
       <Topbar />
       <div className="main">
-        <Sidebar />
+        <Sidebar setView={setView} />
         <section className="content">
-          <HabitForm onAdd={name => send(API, "POST", { name })} />
-          <ul>
-            {habits.map(h => (
-              <HabitRow key={h._id} habit={h} week={week} onToggle={toggle}
-                onDelete={id => send(`${API}/${id}`, "DELETE")} />
-            ))}
-          </ul>
+          {view === "tasks" && (
+            <TaskList>
+              <HabitForm onAdd={name => send(API, "POST", { name })} />
+              <ul>
+                {habits.map(h => (
+                  <HabitRow key={h._id} habit={h} week={week} onToggle={toggle}
+                    onDelete={id => send(`${API}/${id}`, "DELETE")} />
+                ))}
+              </ul>
+            </TaskList>
+          )}
+          {view === "dash" && <h2>Dashboard coming soon</h2>}
         </section>
       </div>
     </main>
