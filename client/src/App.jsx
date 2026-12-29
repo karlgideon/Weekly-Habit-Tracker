@@ -14,6 +14,7 @@ const week = [...Array(7)].map((_, i) => {
   const d = new Date();
   d.setDate(d.getDate() - d.getDay() + i);
   return d.toLocaleDateString("en-CA");
+
 });
 
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
       .then((r) => r.json())
       .then(setHabits);
 
+
   useEffect(() => {
     load();
   }, []);
@@ -46,6 +48,7 @@ export default function App() {
     await fetch(url, {
       method,
       headers: {
+
         "Content-Type": "application/json",
       },
       body: JSON.stringify(body),
@@ -63,9 +66,10 @@ export default function App() {
     send(`${API}/${habit._id}`, "PUT", { completed });
   }
 
+
   return (
     <main className="app">
-      <Topbar onOpenSettings={() => setShowSettings(true)} />
+      <Topbar habits={habits} onOpenSettings={() => setShowSettings(true)} />
 
       <div className="main">
         <Sidebar setView={setView} />
@@ -78,6 +82,7 @@ export default function App() {
               <ul>
                 {habits.map((h) => (
                   <HabitRow
+
                     key={h._id}
                     habit={h}
                     week={week}
@@ -95,6 +100,7 @@ export default function App() {
             <CalendarView isVisible={true} habits={habits} onToggle={toggle} />
           )}
 
+
           {view === "history" && <h2>Task history coming soon</h2>}
         </section>
       </div>
@@ -110,6 +116,7 @@ export default function App() {
           onReset={() => alert("Reset isn't connected yet")}
         />
       )}
+
     </main>
   );
 }
