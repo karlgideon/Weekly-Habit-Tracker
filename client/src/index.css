@@ -1,4 +1,3 @@
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -496,6 +495,7 @@ button {
 }
 
 
+
 /* ---------- calendar ---------- */
 
 #calView {
@@ -636,15 +636,6 @@ button {
 .completed-habit {
   text-decoration: line-through;
   opacity: 0.6;
-}
-
-/* Selected date */
-
-.cal-grid .cal-day.selected {
-  background: #005580;
-  color: white;
-  border-color: #005580;
-  font-weight: bold;
 }
 
 /* Today's date when selected */
