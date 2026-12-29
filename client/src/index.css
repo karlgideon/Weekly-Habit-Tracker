@@ -906,3 +906,29 @@ body.dark .history-action.completed {
 body.dark .history-action.incomplete {
   color: #f87171;
 }
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.cal-grid .cal-weekday {
+  font-weight: bold;
+  color: white;
+}
+
+.cal-grid .cal-day {
+  background: white;
+  border-radius: 8px;
+
+  padding: 14px 0;
+}
+
+.cal-grid .cal-day.today {
+  background: #005580;
+  color: white;
+  font-weight: bold;
+}

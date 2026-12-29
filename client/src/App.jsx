@@ -4,6 +4,7 @@ import HabitRow from "./components/HabitRow";
 import Topbar from "./components/Topbar";
 import Sidebar from "./components/Sidebar";
 import TaskList from "./components/TaskList";
+import CalendarView from "./components/CalendarView";
 
 const API = "http://localhost:5000/api/habits";
 
@@ -30,13 +31,15 @@ export default function App() {
     load();
   }
 
+
   function toggle(habit, date) {
     const completed = habit.completed.includes(date)
       ? habit.completed.filter(d => d !== date)
       : [...habit.completed, date];
     send(`${API}/${habit._id}`, "PUT", { completed });
   }
-    return (
+
+  return (
     <main className="app">
       <Topbar />
       <div className="main">
@@ -54,6 +57,8 @@ export default function App() {
             </TaskList>
           )}
           {view === "dash" && <h2>Dashboard coming soon</h2>}
+          {view === "calendar" && <CalendarView isVisible />}
+          {view === "history" && <h2>Task history coming soon</h2>}
         </section>
       </div>
     </main>
