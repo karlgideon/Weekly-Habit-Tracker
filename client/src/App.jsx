@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import HabitForm from "./components/HabitForm";
 import HabitRow from "./components/HabitRow";
 import Topbar from "./components/Topbar";
+import Sidebar from "./components/Sidebar";
 
 const API = "http://localhost:5000/api/habits";
 
@@ -37,13 +38,18 @@ export default function App() {
   return (
     <main className="app">
       <Topbar />
-      <HabitForm onAdd={name => send(API, "POST", { name })} />
-      <ul>
-        {habits.map(h => (
-          <HabitRow key={h._id} habit={h} week={week} onToggle={toggle}
-            onDelete={id => send(`${API}/${id}`, "DELETE")} />
-        ))}
-      </ul>
+      <div className="main">
+        <Sidebar />
+        <section className="content">
+          <HabitForm onAdd={name => send(API, "POST", { name })} />
+          <ul>
+            {habits.map(h => (
+              <HabitRow key={h._id} habit={h} week={week} onToggle={toggle}
+                onDelete={id => send(`${API}/${id}`, "DELETE")} />
+            ))}
+          </ul>
+        </section>
+      </div>
     </main>
   );
 }
