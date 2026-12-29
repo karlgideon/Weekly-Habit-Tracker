@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import HabitForm from "./components/HabitForm";
 import HabitRow from "./components/HabitRow";
+import Topbar from "./components/Topbar";
 
 const API = "http://localhost:5000/api/habits";
 
@@ -34,8 +35,8 @@ export default function App() {
   }
 
   return (
-    <main>
-      <h1>Weekly Habit Tracker</h1>
+    <main className="app">
+      <Topbar />
       <HabitForm onAdd={name => send(API, "POST", { name })} />
       <ul>
         {habits.map(h => (
