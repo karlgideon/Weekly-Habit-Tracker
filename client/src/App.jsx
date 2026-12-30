@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
+import getUser from "./user";
 
 import HabitForm from "./components/HabitForm";
 import HabitRow from "./components/HabitRow";
@@ -15,6 +16,23 @@ const DEFAULT_SETTINGS = { weekStart: 0, clock: 12, dark: false };
 
 // turns a date into YYYY-MM-DD
 const dateKey = d => d.toLocaleDateString("en-CA");
+
+// sends the Google token with every request
+async function authFetch(url, options = {}) {
+  const response = await fetch(url, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${localStorage.getItem("token")}`
+    }
+  });
+  if (response.status === 401) { // expired: sign in again
+    localStorage.removeItem("token");
+    window.location.reload();
+  }
+  if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+  return response;
+}
 
 export default function App() {
   const [habits, setHabits] = useState([]);
@@ -43,7 +61,7 @@ export default function App() {
   }, [settings.weekStart]);
 
   const load = () =>
-    fetch(API)
+    authFetch(API)
       .then(r => r.json())
       .then(setHabits)
       .catch(err => console.error("Loading error:", err));
@@ -52,12 +70,7 @@ export default function App() {
 
   async function send(url, method, body) {
     try {
-      const response = await fetch(url, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: body ? JSON.stringify(body) : undefined
-      });
-      if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+      await authFetch(url, { method, body: body ? JSON.stringify(body) : undefined });
       await load();
     } catch (err) {
       console.error("Request error:", err);
@@ -89,7 +102,8 @@ export default function App() {
 
         <section className="content">
           {view === "dash" && (
-            <Dashboard habits={habits} setView={setView} userName="User" />
+            <Dashboard habits={habits} setView={setView}
+              userName={getUser().given_name || "User"} />
           )}
 
           {(view === "tasks" || view === "edit") && (

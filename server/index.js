@@ -1,18 +1,30 @@
-// Server and routes written with help from AI (Claude). Add this to your references.
 require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
+const { OAuth2Client } = require("google-auth-library");
 const Habit = require("./Habit");
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+const google = new OAuth2Client();
 
-// error handling added
+// check the Google token before any habit route
+app.use("/api/habits", async (req, res, next) => {
+  try {
+    const idToken = (req.headers.authorization || "").replace("Bearer ", "");
+    const ticket = await google.verifyIdToken({ idToken, audience: process.env.GOOGLE_CLIENT_ID });
+    req.userId = ticket.getPayload().sub;
+    next();
+  } catch {
+    res.status(401).json({ error: "Please sign in again" });
+  }
+});
+
 app.get("/api/habits", async (req, res) => {
   try {
-    res.json(await Habit.find());
+    res.json(await Habit.find({ owner: req.userId }));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -20,7 +32,7 @@ app.get("/api/habits", async (req, res) => {
 
 app.post("/api/habits", async (req, res) => {
   try {
-    res.status(201).json(await Habit.create(req.body));
+    res.status(201).json(await Habit.create({ ...req.body, owner: req.userId }));
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
@@ -28,7 +40,9 @@ app.post("/api/habits", async (req, res) => {
 
 app.put("/api/habits/:id", async (req, res) => {
   try {
-    const habit = await Habit.findByIdAndUpdate(req.params.id, req.body,
+    const { owner, ...changes } = req.body; // owner can't be changed
+    const habit = await Habit.findOneAndUpdate(
+      { _id: req.params.id, owner: req.userId }, changes,
       { returnDocument: "after", runValidators: true });
     if (!habit) return res.status(404).json({ error: "Habit not found" });
     res.json(habit);
@@ -39,7 +53,7 @@ app.put("/api/habits/:id", async (req, res) => {
 
 app.delete("/api/habits/:id", async (req, res) => {
   try {
-    const habit = await Habit.findByIdAndDelete(req.params.id);
+    const habit = await Habit.findOneAndDelete({ _id: req.params.id, owner: req.userId });
     if (!habit) return res.status(404).json({ error: "Habit not found" });
     res.json({ ok: true });
   } catch (err) {
