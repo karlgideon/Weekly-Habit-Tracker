@@ -10,6 +10,7 @@ import TaskList from "./components/TaskList";
 import CalendarView from "./components/CalendarView";
 import Dashboard from "./components/Dashboard";
 import SettingsModal from "./components/SettingsModal";
+import TaskHistory from "./components/TaskHistory";
 
 const API = "http://localhost:5000/api/habits";
 const DEFAULT_SETTINGS = { weekStart: 0, clock: 12, dark: false };
@@ -45,8 +46,10 @@ export default function App() {
     return saved ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) } : DEFAULT_SETTINGS;
   });
 
+  // remember settings and apply dark mode
   useEffect(() => {
     localStorage.setItem("taskstreak-settings", JSON.stringify(settings));
+    document.body.classList.toggle("dark", settings.dark);
   }, [settings]);
 
   const week = useMemo(() => {
@@ -128,12 +131,7 @@ export default function App() {
             <CalendarView isVisible={true} habits={habits} onToggle={toggle} />
           )}
 
-          {view === "history" && (
-            <div>
-              <h2>Task History</h2>
-              <p>Your completed tasks will appear here.</p>
-            </div>
-          )}
+          {view === "history" && <TaskHistory habits={habits} />}
         </section>
       </div>
 

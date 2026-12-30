@@ -643,3 +643,85 @@
         min-width: 110px;
     }
 }
+
+/* ===== DARK MODE ===== */
+
+.app.dark-mode,
+.app.dark-mode .main,
+.app.dark-mode .content,
+.app.dark-mode .dashboard {
+    background: #121212;
+    color: #eeeeee;
+}
+
+.app.dark-mode .topbar,
+.app.dark-mode .sidebar {
+    background: #1b1b1b;
+    color: #eeeeee;
+}
+
+
+.app.dark-mode .dashboard-card,
+.app.dark-mode .circle-content,
+.app.dark-mode .card,
+.app.dark-mode .task,
+.app.dark-mode .modal {
+    background: #24343d;
+    color: #eeeeee;
+}
+
+.app.dark-mode .content :is(h1, h2, p, small, strong, label, span),
+.app.dark-mode .modal :is(h2, p, label),
+.app.dark-mode .task-streak,
+.app.dark-mode .stats-list > div,
+.app.dark-mode .empty-message,
+.app.dark-mode .day-completed,
+.app.dark-mode .arrow {
+
+    color: #eeeeee;
+}
+
+.app.dark-mode .content .completed-status { color: #125c3d; }
+.app.dark-mode .content .pending-status { color: #75500b; }
+
+.app.dark-mode .card-heading,
+.app.dark-mode .modal h2 {
+    border-color: #eeeeee;
+}
+
+.app.dark-mode .bar-container,
+.app.dark-mode .cal-grid .cal-day {
+    background: #3a3a3a;
+    color: #eeeeee;
+}
+
+
+.app.dark-mode .cal-grid .cal-day.selected {
+    background: #005580;
+}
+
+.app.dark-mode input:not([type="checkbox"]),
+.app.dark-mode select,
+.app.dark-mode #setCancel {
+    background: #1b1b1b;
+    color: #eeeeee;
+    border-color: #777777;
+}
+
+.app.dark-mode .calendar-habit,
+.app.dark-mode .cal-task {
+    background: #2e2e2e;
+
+    border-color: #555555;
+    color: #eeeeee;
+}
+
+.app.dark-mode .note { color: #cccccc; }
+
+.app.dark-mode .w-big,
+.app.dark-mode .w-small { fill: #eeeeee; }
+
+.app.dark-mode .content .history-status,
+.app.dark-mode .content .history-action.completed { color: #4ade80; }
+
+.app.dark-mode .content .history-action.incomplete { color: #f87171; }
