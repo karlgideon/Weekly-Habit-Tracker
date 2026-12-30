@@ -22,7 +22,6 @@ export default function AccountModal({ account, habits, onSave, onClose }) {
         <div className="info" id="accStats">
           Tasks: {habits.length} | Completed check-ins: {completions}
         </div>
-        <p className="tiny">Saved only in this browser. There is no online login.</p>
         <div className="modal-btns">
           <button id="accClose" onClick={onClose}>Close</button>
           <button id="accSave" onClick={() => onSave({ name: name.trim(), email: email.trim() })}>
