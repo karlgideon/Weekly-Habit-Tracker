@@ -1,4 +1,4 @@
-export default function HabitRow({ habit, week, onToggle, onDelete }) {
+export default function HabitRow({ habit, week, onToggle, onDelete, onRename, editMode }) {
   const today = new Date().toLocaleDateString("en-CA");
   const doneToday = habit.completed.includes(today);
 
@@ -7,9 +7,13 @@ export default function HabitRow({ habit, week, onToggle, onDelete }) {
       <div className="task-top">
         <span className={doneToday ? "dot done" : "dot notdone"}></span>
         <span>{habit.name}</span>
-        <span className="edit-btns">
-          <button className="btn-del" onClick={() => onDelete(habit._id)}>✕</button>
-        </span>
+        {habit.note && <span className="note">({habit.note})</span>}
+        {editMode && (
+          <span className="edit-btns">
+            <button className="btn-edit" onClick={() => onRename(habit)}>Edit</button>
+            <button className="btn-del" onClick={() => onDelete(habit._id)}>✕</button>
+          </span>
+        )}
       </div>
 
       <div className="bars">
@@ -21,7 +25,7 @@ export default function HabitRow({ habit, week, onToggle, onDelete }) {
 
           return (
             <button key={date} className={style} title={date}
-              disabled={date > today}
+              disabled={date > today || (date < today && !habit.completed.includes(date))}
               onClick={() => onToggle(habit, date)} />
           );
         })}

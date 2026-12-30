@@ -149,7 +149,7 @@ export default function CalendarView({
                   <label>
                     <input
                       type="checkbox"
-                      checked={isCompleted}
+                      disabled={selectedDate !== todayString}
                       onChange={() =>
                         onToggle(habit, selectedDate)
                       }

@@ -1,4 +1,3 @@
-// Includes code written with help from AI (Claude)
 import { useEffect, useMemo, useState } from "react";
 import "./App.css";
 
@@ -21,6 +20,7 @@ export default function App() {
   const [habits, setHabits] = useState([]);
   const [view, setView] = useState("dash");
   const [showAdd, setShowAdd] = useState(false);
+  const [editing, setEditing] = useState(null); // task being edited
   const [showSettings, setShowSettings] = useState(false);
   const [settings, setSettings] = useState(() => {
     const saved = localStorage.getItem("taskstreak-settings");
@@ -71,11 +71,6 @@ export default function App() {
     send(`${API}/${habit._id}`, "PUT", { completed });
   }
 
-  function rename(habit) {
-    const name = window.prompt("New task name", habit.name);
-    if (name?.trim()) send(`${API}/${habit._id}`, "PUT", { name });
-  }
-
   async function resetAll() {
     await Promise.all(habits.map(h => send(`${API}/${h._id}`, "DELETE")));
     setShowSettings(false);
@@ -97,7 +92,7 @@ export default function App() {
             <Dashboard habits={habits} setView={setView} userName="User" />
           )}
 
-          {view === "tasks" && (
+          {(view === "tasks" || view === "edit") && (
             <TaskList>
               <ul>
                 {habits.map(h => (
@@ -105,9 +100,10 @@ export default function App() {
                     key={h._id}
                     habit={h}
                     week={week}
+                    editMode={view === "edit"}
                     onToggle={toggle}
                     onDelete={id => send(`${API}/${id}`, "DELETE")}
-                    onRename={rename}
+                    onRename={setEditing}
                   />
                 ))}
               </ul>
@@ -129,8 +125,16 @@ export default function App() {
 
       {showAdd && (
         <HabitForm
-          onAdd={task => send(API, "POST", task)}
+          onSave={task => send(API, "POST", task)}
           onClose={() => setShowAdd(false)}
+        />
+      )}
+
+      {editing && (
+        <HabitForm
+          habit={editing}
+          onSave={task => send(`${API}/${editing._id}`, "PUT", task)}
+          onClose={() => setEditing(null)}
         />
       )}
 
