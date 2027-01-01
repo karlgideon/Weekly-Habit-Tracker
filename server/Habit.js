@@ -1,4 +1,3 @@
-// Written with help from AI (Claude)
 const mongoose = require("mongoose");
 
 const habitSchema = new mongoose.Schema({
